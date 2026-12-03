@@ -1,0 +1,812 @@
+/* Color Themes */
+    body.theme-crimson { --primary: #ff3b30; --primary-glow: rgba(255, 59, 48, 0.3); }
+    body.theme-emerald { --primary: #34c759; --primary-glow: rgba(52, 199, 89, 0.3); }
+    body.theme-cyan { --primary: #64d2ff; --primary-glow: rgba(100, 210, 255, 0.3); }
+    body.theme-purple { --primary: #af52de; --primary-glow: rgba(175, 82, 222, 0.3); }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: var(--bg-base);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        padding-bottom: 90px;
+    }
+
+    /* Container Layout */
+    .app-container {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 16px;
+        flex: 1;
+    }
+
+    /* Onboarding Screen */
+    #onboarding-screen {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--bg-base);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+        text-align: center;
+    }
+
+    #onboarding-screen.hidden { display: none; }
+
+    .welcome-card {
+        background: var(--bg-card);
+        border: 1px solid var(--bg-card-border);
+        padding: 30px 20px;
+        border-radius: var(--card-radius);
+        width: 100%;
+        max-width: 360px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        backdrop-filter: blur(15px);
+    }
+
+    .welcome-card h2 { margin-bottom: 10px; color: var(--primary); font-weight: 800; }
+    .welcome-card p { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 25px; }
+
+    .input-group {
+        margin-bottom: 16px;
+        text-align: right;
+    }
+
+    .input-group label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--text-sub);
+        margin-bottom: 6px;
+    }
+
+    .input-field {
+        width: 100%;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 12px 16px;
+        border-radius: 12px;
+        color: var(--text-main);
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .btn-primary {
+        width: 100%;
+        background: var(--primary);
+        color: #000;
+        border: none;
+        padding: 14px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-top: 10px;
+        box-shadow: 0 4px 15px var(--primary-glow);
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+
+    /* Top Header */
+    .app-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), #ff6000);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #000;
+        font-weight: 800;
+        font-size: 1.2rem;
+        box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .user-info h4 { font-size: 1rem; font-weight: 700; }
+    .user-info p { font-size: 0.75rem; color: var(--text-sub); }
+
+    /* Stat Cards */
+    .main-balance-card {
+        background: linear-gradient(135deg, rgba(30, 35, 48, 0.9), rgba(15, 18, 26, 0.9));
+        border: 1px solid var(--bg-card-border);
+        padding: 22px;
+        border-radius: 24px;
+        margin-bottom: 20px;
+        position: relative;
+overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .main-balance-card::before {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%;
+        width: 200%; height: 200%;
+        background: radial-gradient(circle, var(--primary-glow) 0%, transparent 60%);
+        opacity: 0.15;
+        pointer-events: none;
+    }
+
+    .balance-label { font-size: 0.85rem; color: var(--text-sub); margin-bottom: 4px; }
+    .balance-amount { font-size: 2.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 16px; letter-spacing: -0.5px; }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stat-item {
+        background: rgba(255,255,255,0.03);
+        border-radius: 14px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        width: 36px; height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+    }
+
+    .income .stat-icon { background: rgba(48, 209, 88, 0.15); color: var(--accent-green); }
+    .expense .stat-icon { background: rgba(255, 69, 58, 0.15); color: var(--accent-red); }
+
+    .stat-details span { display: block; }
+    .stat-title { font-size: 0.7rem; color: var(--text-sub); }
+    .stat-val { font-size: 0.95rem; font-weight: 700; }
+
+    /* Section Tab Contents */
+    .tab-page { display: none; }
+    .tab-page.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Titles */
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0 14px 0;
+    }
+
+    .section-header h3 { font-size: 1.1rem; font-weight: 700; }
+
+    /* List Styling */
+    .item-card {
+        background: var(--bg-card);
+        border: 1px solid var(--bg-card-border);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(10px);
+    }
+
+    .item-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .item-icon {
+        width: 42px; height: 42px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+
+    .item-details h5 { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+    .item-details p { font-size: 0.75rem; color: var(--text-sub); }
+
+    .item-right { text-align: left; }
+    .item-amount { font-size: 1rem; font-weight: 700; }
+    .item-amount.inc { color: var(--accent-green); }
+    .item-amount.exp { color: var(--accent-red); }
+
+    /* Progress Bar */
+    .progress-bar-bg {
+        width: 100%;
+        height: 6px;
+        background: rgba(255,255,255,0.08);
+        border-radius: 10px;
+        margin-top: 8px;
+        overflow: hidden;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        background: var(--primary);
+        border-radius: 10px;
+        transition: width 0.4s ease;
+    }
+
+    /* Bottom Floating Bar - Screenshot Matched */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        height: 75px;
+        background: var(--nav-bg);
+        border-top: 1px solid var(--nav-border);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 0 10px;
+        z-index: 100;
+        backdrop-filter: blur(20px);
+    }
+
+    .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: var(--text-sub);
+        text-decoration: none;
+        font-size: 0.75rem;
+        cursor: pointer;
+width: 60px;
+        transition: color 0.2s;
+    }
+
+    .nav-item i { font-size: 1.25rem; }
+
+    .nav-item.active {
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .nav-add-btn {
+        width: 54px;
+        height: 54px;
+        background: var(--primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #000;
+        font-size: 1.6rem;
+        box-shadow: 0 4px 20px var(--primary-glow);
+        transform: translateY(-16px);
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .nav-add-btn:active { transform: translateY(-12px) scale(0.95); }
+
+    /* Modal Drawer */
+    .modal-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(5px);
+        z-index: 500;
+        display: none;
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-body {
+        background: #141824;
+        border-top: 1px solid var(--bg-card-border);
+        border-top-left-radius: 28px;
+        border-top-right-radius: 28px;
+        width: 100%;
+        max-width: 480px;
+        padding: 24px;
+        max-height: 85vh;
+        overflow-y: auto;
+        animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .modal-close {
+        background: rgba(255,255,255,0.1);
+        border: none;
+        width: 30px; height: 30px;
+        border-radius: 50%;
+        color: var(--text-main);
+        cursor: pointer;
+    }
+
+    /* Color Options */
+    .theme-selector {
+        display: flex;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .theme-dot {
+        width: 32px; height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+
+    .theme-dot.active { border-color: #fff; }
+
+    .footer-credits {
+        text-align: center;
+        padding: 25px 0 10px 0;
+        font-size: 0.8rem;
+        color: var(--text-sub);
+        border-top: 1px solid var(--bg-card-border);
+        margin-top: 30px;
+    }
+    
+    .footer-credits strong {
+        color: var(--primary);
+    }
+</style>
+<!-- Onboarding Screen -->
+<div id="onboarding-screen">
+    <div class="welcome-card">
+        <h2>بەخێربێی بۆ مێزانی</h2>
+        <p>سەردەمێکی نوێ بۆ ڕێکخستنا دارایی و پرۆژێن تە</p>
+        <div class="input-group">
+            <label>ناڤێ تە چییە؟</label>
+            <input type="text" id="init-name" class="input-field" placeholder="نموونە: یوسف">
+        </div>
+        <div class="input-group">
+            <label>مووچەیێ مەهانە (کۆژمێ سەرهەڤ):</label>
+            <input type="number" id="init-salary" class="input-field" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>دراڤ (Currency):</label>
+            <select id="init-currency" class="input-field">
+                <option value="IQD">عێراقی (IQD)</option>
+                <option value=" )</option>
+            </select>
+        </div>
+        <button class="btn-primary" onclick="completeOnboarding()">دەستپێبکە</button>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="app-container">
+    
+    <!-- Header -->
+    <div class="app-header">
+        <div class="user-profile">
+            <div class="avatar" id="user-avatar">ی</div>
+            <div class="user-info">
+                <h4 id="user-display-name">یوسف</h4>
+                <p>بەخێربێی ب خێر</p>
+            </div>
+        </div>
+        <div>
+            <i class="fa-solid fa-bell" style="color: var(--text-sub); font-size: 1.2rem;"></i>
+        </div>
+    </div>
+
+    <!-- Dashboard Tab -->
+    <div id="tab-home" class="tab-page active">
+        <!-- Balance Card -->
+        <div class="main-balance-card">
+<div class="balance-label">سەرجەمێ پارەیێ مایی (مەهانە)</div>
+            <div class="balance-amount" id="dash-balance">0 IQD</div>
+            
+            <div class="stats-grid">
+                <div class="stat-item income">
+                    <div class="stat-icon"><i class="fa-solid fa-arrow-down"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-title">داهات</span>
+                        <span class="stat-val" id="dash-income">0</span>
+                    </div>
+                </div>
+                <div class="stat-item expense">
+                    <div class="stat-icon"><i class="fa-solid fa-arrow-up"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-title">مەسرەف</span>
+                        <span class="stat-val" id="dash-expense">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="section-header">
+            <h3>مامەڵێن دوماهیێ</h3>
+        </div>
+        <div id="recent-transactions-list">
+            <!-- Dynamic Items -->
+        </div>
+    </div>
+
+    <!-- Transactions Tab -->
+    <div id="tab-transactions" class="tab-page">
+        <div class="section-header">
+            <h3>هەمی مامەڵە</h3>
+        </div>
+        <div id="all-transactions-list"></div>
+    </div>
+
+    <!-- Debts & Loans Tab -->
+    <div id="tab-debts" class="tab-page">
+        <div class="section-header">
+            <h3>دەین و قەرز</h3>
+        </div>
+        <div class="stats-grid" style="margin-bottom:15px;">
+            <div class="stat-item" style="background: rgba(255, 69, 58, 0.1);">
+                <div class="stat-details">
+                    <span class="stat-title">قەرزێن سەر من (وەربگرم)</span>
+                    <span class="stat-val" id="debt-my-total" style="color: var(--accent-red);">0</span>
+                </div>
+            </div>
+            <div class="stat-item" style="background: rgba(48, 209, 88, 0.1);">
+                <div class="stat-details">
+                    <span class="stat-title">قەرزێن ل دەف خەڵکی</span>
+                    <span class="stat-val" id="debt-others-total" style="color: var(--accent-green);">0</span>
+                </div>
+            </div>
+        </div>
+        <div id="debts-list"></div>
+    </div>
+
+    <!-- Savings Goals Tab -->
+    <div id="tab-savings" class="tab-page">
+        <div class="section-header">
+            <h3>پاشەکەوت و دەخیلە</h3>
+        </div>
+        <div id="savings-list"></div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="tab-settings" class="tab-page">
+        <div class="section-header">
+            <h3>ڕێکخستن</h3>
+        </div>
+        
+        <div class="item-card" style="flex-direction:column; align-items:flex-start; gap:10px;">
+            <h5>گۆڕینا ڕەنگێ سەرەکی</h5>
+            <div class="theme-selector">
+                <div class="theme-dot active" style="background:#ff9500;" onclick="changeTheme('default')"></div>
+                <div class="theme-dot" style="background:#ff3b30;" onclick="changeTheme('theme-crimson')"></div>
+                <div class="theme-dot" style="background:#34c759;" onclick="changeTheme('theme-emerald')"></div>
+                <div class="theme-dot" style="background:#64d2ff;" onclick="changeTheme('theme-cyan')"></div>
+                <div class="theme-dot" style="background:#af52de;" onclick="changeTheme('theme-purple')"></div>
+            </div>
+        </div>
+
+        <div class="item-card" style="flex-direction:column; align-items:flex-start; gap:12px;">
+            <h5>گۆڕینا مووچەیێ بنەڕەتی</h5>
+            <input type="number" id="settings-salary" class="input-field" placeholder="مووچەیێ نوو">
+            <button class="btn-primary" onclick="updateSalary()">نووژەنکرن</button>
+        </div>
+
+        <div class="footer-credits">
+            دروستکرن ژلایێ <strong>یوسف شفان انور</strong> ڤە <br>
+            هەمی ماف پاراستینە © 2026
+        </div>
+    </div>
+
+</div>
+<!-- Navigation Bar Matching Screenshot Layout -->
+<div class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab('tab-home', this)">
+        <i class="fa-solid fa-shapes"></i>
+        <span>سه ڕه كى</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('tab-transactions', this)">
+        <i class="fa-solid fa-receipt"></i>
+        <span>مامەڵە</span>
+    </div>
+    <div class="nav-add-btn" onclick="openModal()">
+        <i class="fa-solid fa-plus"></i>
+    </div>
+    <div class="nav-item" onclick="switchTab('tab-savings', this)">
+        <i class="fa-solid fa-piggy-bank"></i>
+        <span>پاشكەوت</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('tab-settings', this)">
+        <i class="fa-solid fa-gear"></i>
+        <span>ڕێكخستن</span>
+    </div>
+</div>
+
+<!-- Modal for Adding Content -->
+<div class="modal-overlay" id="add-modal">
+    <div class="modal-body">
+        <div class="modal-header">
+            <h3 id="modal-title">زێدەکرنا مامەڵەیێ</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="input-group">
+            <label>جۆرێ مامەڵەیێ:</label>
+            <select id="modal-type" class="input-field" onchange="toggleModalFields()">
+                <option value="expense">مەسرەف (تێچوو)</option>
+                <option value="income">داهات (پارەیێ هاتى)</option>
+                <option value="debt">دەین / قەرز</option>
+                <option value="saving">ئامانجێ پاشەکەوتێ</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>ناڤ / تێبینی:</label>
+            <input type="text" id="modal-desc" class="input-field" placeholder="نموونە: مەسرەفێ بازاری">
+        </div>
+
+        <div class="input-group">
+            <label>گوژمە (کۆژمە):</label>
+            <input type="number" id="modal-amount" class="input-field" placeholder="0">
+        </div>
+
+        <div id="debt-extra-fields" style="display:none;">
+            <div class="input-group">
+                <label>جۆرێ قەرزی:</label>
+                <select id="modal-debt-type" class="input-field">
+                    <option value="my_debt">قەرز ل سەر منە</option>
+                    <option value="others_debt">قەرزێ من ل دەف خەڵکییە</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-primary" onclick="submitModalData()">تۆمارکرن</button>
+    </div>
+</div>
+
+<script>
+    // State Storage
+    let appState = {
+        user: { name: '', salary: 0, currency: 'IQD' },
+        transactions: [],
+        debts: [],
+        savings: [],
+        theme: 'default'
+    };
+
+    // Initialize App
+    window.onload = function() {
+        const saved = localStorage.getItem('mezani_data');
+        if (saved) {
+            appState = JSON.parse(saved);
+            document.getElementById('onboarding-screen').classList.add('hidden');
+            renderAll();
+        }
+    };
+
+    function saveData() {
+        localStorage.setItem('mezani_data', JSON.stringify(appState));
+        renderAll();
+    }
+
+    function completeOnboarding() {
+        const name = document.getElementById('init-name').value.trim();
+        const salary = parseFloat(document.getElementById('init-salary').value) || 0;
+        const currency = document.getElementById('init-currency').value;
+
+        if(!name) return alert('تکایە ناڤێ خۆ بنووسە');
+
+        appState.user = { name, salary, currency };
+        document.getElementById('onboarding-screen').classList.add('hidden');
+        saveData();
+    }
+
+    function switchTab(tabId, element) {
+        document.querySelectorAll('.tab-page').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        if(element) element.classList.add('active');
+    }
+
+    function openModal() {
+        document.getElementById('add-modal').classList.add('active');
+    }
+
+    function closeModal() {document.getElementById('add-modal').classList.remove('active');
+    }
+
+    function toggleModalFields() {
+        const type = document.getElementById('modal-type').value;
+        document.getElementById('debt-extra-fields').style.display = type === 'debt' ? 'block' : 'none';
+    }
+
+    function submitModalData() {
+        const type = document.getElementById('modal-type').value;
+        const desc = document.getElementById('modal-desc').value.trim();
+        const amount = parseFloat(document.getElementById('modal-amount').value) || 0;
+
+        if(!desc || amount <= 0) return alert('تکایە هەموو خانەیان ب دروستی پڕبکەوە');
+
+        if(type === 'expense' || type === 'income') {
+            appState.transactions.unshift({
+                id: Date.now(),
+                type,
+                desc,
+                amount,
+                date: new Date().toLocaleDateString('ku-IQ')
+            });
+        } else if(type === 'debt') {
+            const debtType = document.getElementById('modal-debt-type').value;
+            appState.debts.unshift({
+                id: Date.now(),
+                desc,
+                amount,
+                debtType,
+                paid: 0
+            });
+        } else if(type === 'saving') {
+            appState.savings.unshift({
+                id: Date.now(),
+                desc,
+                target: amount,
+                current: 0
+            });
+        }
+
+        // Clear inputs
+        document.getElementById('modal-desc').value = '';
+        document.getElementById('modal-amount').value = '';
+        closeModal();
+        saveData();
+    }
+
+    function renderAll() {
+        const cur = appState.user.currency;
+        document.getElementById('user-display-name').innerText = appState.user.name;
+        document.getElementById('user-avatar').innerText = appState.user.name.charAt(0);
+
+        // Calculate totals
+        let totalExpenses = appState.transactions.filter(t => t.type === 'expense').reduce((acc, t) => acc + t.amount, 0);
+        let totalIncome = appState.transactions.filter(t => t.type === 'income').reduce((acc, t) => acc + t.amount, 0) + appState.user.salary;
+        let currentBalance = totalIncome - totalExpenses;
+
+        document.getElementById('dash-balance').innerText = `${currentBalance.toLocaleString()} ${cur}`;
+        document.getElementById('dash-income').innerText =#ff3b30; --primary-glow: rgba(255, 59, 48,
+        document.getElementById('dash-expense').innerText =ff3b30; --primary-glow: rgba(255, 59, 48, 0.
+
+        // Render Recent & All Transactions
+        const recentContainer = document.getElementById('recent-transactions-list');
+        const allContainer = document.getElementById('all-transactions-list');
+        recentContainer.innerHTML = '';
+        allContainer.innerHTML = '';
+
+        appState.transactions.forEach((t, idx) => {
+            const itemHTML = `
+                <div class="item-card">
+                    <div class="item-left">
+                        <div class="item-icon">
+                            <i class="fa-solid ${t.type === 'income' ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
+                        </div>
+                        <div class="item-details">
+                            <h5>${t.desc}</h5>
+                            <p>${t.date}</p>
+                        </div>
+                    </div>
+                    <div class="item-right">
+                        <div class="item-amount ${t.type === 'income' ? 'inc' : 'exp'}">
+                             {t.amount.toLocaleString()} ${cur}
+                        </div>
+                    </div>
+                </div>
+            `;
+            if(idx < 5) recentContainer.innerHTML += itemHTML;
+            allContainer.innerHTML += itemHTML;
+        });
+
+        // Render Debts
+        const debtsContainer = document.getElementById('debts-list');
+        debtsContainer.innerHTML = '';
+        let myDebtTotal = 0, othersDebtTotal = 0;
+
+        appState.debts.forEach(d => {
+            if(d.debtType === 'my_debt') myDebtTotal += (d.amount - d.paid);
+else othersDebtTotal += (d.amount - d.paid);
+
+            debtsContainer.innerHTML += `
+                <div class="item-card" style="flex-direction:column; align-items:stretch;">
+                    <div style="display:flex; justify-content:space-between;">
+                        <div>
+                            <h5>${d.desc}</h5>
+                            <p>${d.debtType === 'my_debt' ? 'قەرز ل سەر من' : 'قەرز ل دەف خەڵکی'}</p>
+                        </div>
+                        <div class="item-amount">${d.amount.toLocaleString()} ${cur}</div>
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('debt-my-total').innerText =        padding: 12px 16px;
+        border
+        document.getElementById('debt-others-total').innerText =0; --primary-glow: rgba(255, 59, 48, 0.3); }
+ 
+
+        // Render Savings
+        const savingsContainer = document.getElementById('savings-list');
+        savingsContainer.innerHTML = '';
+        appState.savings.forEach(s => {
+            const perc = Math.min(100, Math.round((s.current / s.target) * 100));
+            savingsContainer.innerHTML += `
+                <div class="item-card" style="flex-direction:column; align-items:stretch;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <h5>${s.desc}</h5>
+                        <span>${s.current.toLocaleString()} / ${s.target.toLocaleString()} ${cur}</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: ${perc}%;"></div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function changeTheme(themeName) {
+        document.body.className = themeName === 'default' ? '' : themeName;
+        appState.theme = themeName;
+        saveData();
+    }
+
+    function updateSalary() {
+        const val = parseFloat(document.getElementById('settings-salary').value);
+        if(val >= 0) {
+            appState.user.salary = val;
+            saveData();
+            alert('مووچە ب سەرکەوتوویی نووژەن بوو');
+        }
+    }
+</script>
+
